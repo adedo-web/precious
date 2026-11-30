@@ -17,7 +17,10 @@ import tailwindStylesheetUrl from "./styles/tailwind.css";
 import { getUser } from "./session.server";
 
 export const meta: MetaFunction = () => {
-  return { title: "New Remix App" };
+  return {
+    title: "Precious Adedokun — Notes",
+    description: "A personal space for notes, ideas, and thoughts.",
+  };
 };
 
 export const links: LinksFunction = () => {

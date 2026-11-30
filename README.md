@@ -1,18 +1,10 @@
+# Precious Adedokun
 
+A personal notes app for saving ideas and thoughts. It uses Remix, Supabase, and Netlify, with account sign-up and login plus note creation and deletion.
 
-![k-pop site image](https://res.cloudinary.com/dzkoxrsdj/image/upload/v1648844684/CleanShot_2022-04-01_at_16.23.40_2x_oo3ppe.jpg)
+**README history:** Before this personalization, the upstream README was last updated on October 11, 2026, in commit [`b753a94`](https://github.com/adedo-web/precious/commit/b753a947). This note preserves that source-history date; the current update is recorded in its own commit.
 
-Deployed Site: [kpop-stack.netlify.app](https://kpop-stack.netlify.app)
-
-Learn more about [Remix Stacks](https://remix.run/stacks).
-
-```
-npx create-remix --template netlify-templates/kpop-stack
-```
-
-Click this button to create a new Github repo, new Netlify project and deploy this stack to a [CDN](https://jamstack.org/glossary/cdn/).
-
-[![Deploy to Netlify Button](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/netlify-templates/kpop-stack)
+This project began as a Remix Stack template. The instructions below describe this app and its setup.
 
 ## What's in the stack
 
@@ -24,7 +16,7 @@ Click this button to create a new Github repo, new Netlify project and deploy th
 - [ESLint](https://eslint.org) linting
 - [TypeScript](https://typescriptlang.org) static typing
 
-Not a fan of bits of the stack? Fork it, change it, and use `npx create-remix --template your/repo`! Make it your own.
+This repository is a personalized fork of the original stack. The application uses the stack components listed above.
 
 ---
 
@@ -51,7 +43,7 @@ Not a fan of bits of the stack? Fork it, change it, and use `npx create-remix --
   SESSION_SECRET=""
   ```
 
-> There is more information about the Supabase variables [in the Database section below](#database). The initial `create-remix` command will [create the `SESSION_SECRET` variable](https://github.com/netlify-templates/kpop-stack/blob/fd68e4de2f4034328481c9b26fa67e298ef20204/remix.init/index.js#L47) which is a random string of 16 characters, so feel free to just set a random 16 chars if not running `remix-create`.
+> The Supabase variables are described [in the Database section below](#database). Set `SESSION_SECRET` to a random value in your local `.env` file or Netlify environment settings. Do not use the sample value in production.
 
   <details>
   <summary>Environment Variable list in project dashboard.</summary>
@@ -160,7 +152,7 @@ You can add your environment variables to an `.env` file (like shown in the samp
 
   ![CleanShot 2022-03-31 at 11 59 29](https://user-images.githubusercontent.com/8431042/161098865-7c790cbc-db76-45b3-aa75-270af70038ae.png)
 
-- Here are the SQL queries used in the K-pop Stack
+- Here are the SQL queries used by the personal notes app.
 
   ```sql
   -- Create public profile table that references our auth.user
@@ -197,8 +189,8 @@ You can add your environment variables to an `.env` file (like shown in the samp
   end;
   $$;
 
-  -- trigger the function every time a user is created
-  drop trigger if exists on_auth_user_created on auth.user;
+  -- Trigger the function every time a user is created.
+  drop trigger if exists on_auth_user_created on auth.users;
   create trigger on_auth_user_created
     after insert on auth.users
     for each row execute procedure public.handle_new_user();
@@ -218,20 +210,14 @@ You can add your environment variables to an `.env` file (like shown in the samp
 
 ## Deployment
 
-This stack has the Netlify [configuration file (netlify.toml)](./netlify.toml) that contains all the information needed to deploy your project to Netlify's [edge nodes](https://www.netlify.com/products/edge).
-
-Want to deploy immediately? Click this button
-
-[![Deploy to Netlify Button](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/netlify-templates/nextjs-toolbox)
-
-Clicking this button will start the setup for a new project and deployment.
+This project includes a Netlify [configuration file](./netlify.toml). Connect your fork to a Netlify site and add the Supabase and session environment variables from the [Development section](#development).
 
 ### Deploy from the Command Line
 
-Clone this repo with the `git clone` command. Then install the [Netlify CLI](https://docs.netlify.com/cli/get-started/) tool and run `netlify init`.
+Clone the repository (or your fork), install the [Netlify CLI](https://docs.netlify.com/cli/get-started/), then run `netlify init`.
 
 ```sh
-git clone https://github.com/netlify-templates/kpop-stack
+git clone https://github.com/adedo-web/precious.git
 
 npm install netlify-cli -g # to install the Netlify CLI tool globally
 
@@ -240,7 +226,7 @@ netlify init # initialize a new Netlify project & deploy
 
 ### CI/CD
 
-Using the 'Deploy to Netlify' button or the `init` process will also set up continuous deployment for your project so that a new build will be triggered & deployed when you push code to the repo (you can change this from your project dashboard: Site Settings/Build & deploy/Continuous Deployment).
+The `init` process can set up continuous deployment so that pushes to your repository trigger a new build. You can manage this from Site settings / Build & deploy / Continuous deployment in Netlify.
 
 You can also use `netlify deploy` or `netlify deploy --prod` to manually deploy then `netlify open` to open your project dashboard.
 

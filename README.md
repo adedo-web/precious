@@ -2,8 +2,6 @@
 
 A personal notes app for saving ideas and thoughts. It uses Remix, Supabase, and Netlify, with account sign-up and login plus note creation and deletion.
 
-**README history:** Before this personalization, the upstream README was last updated on October 11, 2026, in commit [`b753a94`](https://github.com/adedo-web/precious/commit/b753a947). This note preserves that source-history date; the current update is recorded in its own commit.
-
 This project began as a Remix Stack template. The instructions below describe this app and its setup.
 
 ## What's in the stack
